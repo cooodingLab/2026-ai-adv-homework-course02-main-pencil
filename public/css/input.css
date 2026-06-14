@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  /* === 墨綠金主題（出自 Pencil course02-1.pen）=== */
+  --color-ink: #1A2E1A;          /* 頁面深綠底 */
+  --color-surface: #243D24;      /* 卡片面 */
+  --color-surface-2: #2A472A;    /* 次級面 / hover */
+  --color-line: #2F4A2F;         /* 邊框 */
+  --color-gold: #D4A853;         /* 金色主色 */
+  --color-gold-light: #E8C97A;   /* 淺金 / hover */
+
+  /* 文字 */
+  --color-text-primary: #F5F0E8;
+  --color-text-secondary: #C9B99A;
+  --color-text-muted: #9A8E76;
+
+  /* 舊語意色票 → 映射到新主題，使既有頁面沿用 class 即可換色 */
+  --color-cream: #1A2E1A;
+  --color-rose-primary: #D4A853;
+  --color-rose-dark: #E8C97A;
+  --color-rose-light: #E8C97A;
+  --color-rose-bg: #2F4A2F;
+  --color-blush: #243D24;
+  --color-sage: #C9B99A;
+  --color-apricot: #D4A853;
+
+  --font-heading: 'Playfair Display', 'Noto Sans TC', sans-serif;
+  --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-ink);
+  color: var(--color-text-primary);
+}

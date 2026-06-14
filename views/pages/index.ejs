@@ -1,0 +1,183 @@
+<div id="app">
+  <!-- Hero -->
+  <section class="py-10 md:py-16">
+    <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+      <div class="flex-1 text-center md:text-left">
+        <p class="text-gold text-xs font-medium tracking-[0.25em] mb-5">FRESH SEASONAL BLOOMS</p>
+        <h1 class="text-4xl md:text-6xl font-bold text-text-primary leading-tight mb-6" style="font-family: 'Playfair Display', 'Noto Sans TC', sans-serif;">
+          讓花裝點<br />生活每一刻
+        </h1>
+        <p class="text-text-secondary leading-loose mb-8 max-w-lg mx-auto md:mx-0">
+          精選當季鮮花，由專業花藝師手工包裝。每一束花都傳遞著溫暖與祝福，為您的生活增添色彩與芬芳。
+        </p>
+        <a href="#products" class="inline-block bg-gold text-ink font-semibold tracking-wide px-9 py-3.5 rounded hover:bg-gold-light transition-colors text-sm">
+          立即選購
+        </a>
+      </div>
+      <div class="flex-1 w-full">
+        <img
+          src="https://images.unsplash.com/photo-1678540184907-a5fe66786589?w=800"
+          alt="花束"
+          class="w-full h-80 md:h-[480px] object-cover rounded-lg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="py-12">
+    <div class="text-center mb-10">
+      <p class="text-gold text-xs font-medium tracking-[0.25em] mb-3">CURATED SELECTION</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-3" style="font-family: 'Playfair Display', 'Noto Sans TC', sans-serif;">精選推薦</h2>
+      <p class="text-text-secondary text-sm">本季最受歡迎的花卉精選</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-7">
+      <div
+        v-for="(product, idx) in products.slice(0, 4)"
+        :key="'feat-' + product.id"
+        class="bg-surface rounded-lg border border-line overflow-hidden hover:border-gold/50 transition-colors group flex flex-col"
+      >
+        <div class="aspect-square overflow-hidden cursor-pointer" @click="goToProduct(product.id)">
+          <img
+            :src="product.image_url || featuredImages[idx % 4]"
+            :alt="product.name"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+        <div class="p-4 md:p-5 flex flex-col flex-1">
+          <h3 class="text-text-primary text-base font-semibold truncate mb-1 cursor-pointer" style="font-family: 'Playfair Display', 'Noto Sans TC', sans-serif;" @click="goToProduct(product.id)">{{ product.name }}</h3>
+          <p class="text-gold font-semibold text-lg mb-4">NT$ {{ product.price.toLocaleString() }}</p>
+          <button
+            @click.stop="addToCart(product)"
+            :disabled="product._adding || product.stock <= 0"
+            class="mt-auto w-full border border-gold text-gold py-2.5 rounded text-sm tracking-wide hover:bg-gold hover:text-ink transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-gold"
+          >
+            {{ product.stock <= 0 ? '已售完' : '加入購物車' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Story -->
+  <section class="py-12">
+    <div class="bg-surface rounded-lg border border-line overflow-hidden">
+      <div class="flex flex-col md:flex-row">
+        <div class="md:w-1/2">
+          <img
+            src="https://images.unsplash.com/photo-1597757452400-b151c9913008?w=800"
+            alt="花藝師"
+            class="w-full h-64 md:h-full md:min-h-[420px] object-cover"
+          />
+        </div>
+        <div class="md:w-1/2 p-8 md:p-14 flex flex-col justify-center">
+          <p class="text-gold text-xs font-medium tracking-[0.25em] mb-4">OUR STORY</p>
+          <h2 class="text-2xl md:text-3xl font-bold text-text-primary leading-snug mb-5" style="font-family: 'Playfair Display', 'Noto Sans TC', sans-serif;">
+            專心，做好一束花的感動
+          </h2>
+          <p class="text-text-secondary leading-loose mb-5">
+            花漾生活成立於 2020 年，我們相信每一朵花都有自己的故事。透過專業花藝師的巧手，將大自然的美好帶進您的日常生活中。
+          </p>
+          <p class="text-gold text-lg italic" style="font-family: 'Playfair Display', 'Noto Sans TC', sans-serif;">
+            「每一束花，都是一份用心的禮物。」
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All Products -->
+  <section id="products" class="py-12">
+    <div class="text-center mb-10">
+      <p class="text-gold text-xs font-medium tracking-[0.25em] mb-3">SHOP ALL</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-3" style="font-family: 'Playfair Display', 'Noto Sans TC', sans-serif;">探索所有花藝</h2>
+      <p class="text-text-secondary text-sm">找到屬於您的那束花</p>
+    </div>
+
+    <div v-if="loading" class="flex justify-center py-12">
+      <div class="w-8 h-8 border-4 border-gold border-t-transparent rounded-full animate-spin"></div>
+    </div>
+
+    <template v-else>
+      <div v-if="products.length === 0" class="text-center py-12">
+        <div class="text-4xl mb-3">&#127804;</div>
+        <p class="text-text-secondary">目前沒有商品</p>
+        <p class="text-text-muted text-sm">請稍後再來看看</p>
+      </div>
+
+      <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div
+          v-for="product in products"
+          :key="product.id"
+          class="bg-surface rounded-lg border border-line overflow-hidden group flex flex-col"
+        >
+          <div class="aspect-square overflow-hidden cursor-pointer" @click="goToProduct(product.id)">
+            <img
+              :src="product.image_url || 'https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=400'"
+              :alt="product.name"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="text-text-primary text-lg font-semibold truncate mb-1 cursor-pointer" style="font-family: 'Playfair Display', 'Noto Sans TC', sans-serif;" @click="goToProduct(product.id)">{{ product.name }}</h3>
+            <p class="text-gold font-semibold text-xl mb-4">NT$ {{ product.price.toLocaleString() }}</p>
+            <button
+              @click.stop="addToCart(product)"
+              :disabled="product._adding || product.stock <= 0"
+              class="mt-auto w-full border border-gold text-gold py-2.5 rounded text-sm tracking-wide hover:bg-gold hover:text-ink transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-gold"
+            >
+              {{ product.stock <= 0 ? '已售完' : '加入購物車' }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div v-if="pagination.totalPages > 1" class="flex justify-center gap-3 mt-10">
+        <button
+          v-for="p in pagination.totalPages"
+          :key="p"
+          @click="loadProducts(p)"
+          class="w-11 h-11 rounded-full text-sm transition-colors border"
+          :class="p === pagination.page ? 'bg-gold text-ink border-gold font-medium' : 'bg-surface text-text-secondary border-line hover:border-gold'"
+        >
+          {{ p }}
+        </button>
+      </div>
+    </template>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-12">
+    <div class="text-center mb-10">
+      <p class="text-gold text-xs font-medium tracking-[0.25em] mb-3">TESTIMONIALS</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-primary" style="font-family: 'Playfair Display', 'Noto Sans TC', sans-serif;">顧客花束好評分享</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      <div
+        v-for="t in testimonials"
+        :key="t.name"
+        class="bg-surface rounded-lg border border-line p-8"
+      >
+        <div class="text-gold mb-4 tracking-widest">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-text-primary leading-loose mb-4">{{ t.quote }}</p>
+        <p class="text-text-secondary text-sm font-medium">— {{ t.name }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Features -->
+  <section class="py-12 pb-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      <div
+        v-for="f in features"
+        :key="f.title"
+        class="bg-surface rounded-lg border border-line p-9 flex flex-col items-center text-center gap-4"
+      >
+        <div class="w-14 h-14 rounded-full border border-gold flex items-center justify-center text-gold" v-html="f.icon"></div>
+        <h3 class="text-text-primary text-lg font-semibold" style="font-family: 'Playfair Display', 'Noto Sans TC', sans-serif;">{{ f.title }}</h3>
+        <p class="text-text-secondary text-sm">{{ f.desc }}</p>
+      </div>
+    </div>
+  </section>
+</div>
